@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مصطفى جبار | Data Architect & UX</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        neon: {
+                            blue: '#00f3ff',
+                            purple: '#b026ff',
+                        },
+                        dark: {
+                            base: '#050510',
+                            panel: 'rgba(255, 255, 255, 0.03)',
+                        }
+                    },
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        mono: ['Space Mono', 'monospace'],
+                    },
+                    animation: {
+                        pulseNeon: 'pulseNeon 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        morph: 'morph 8s ease-in-out infinite',
+                        float: 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        pulseNeon: {
+                            '0%, 100%': { boxShadow: '0 0 15px #00f3ff', transform: 'translateY(0)' },
+                            '50%': { boxShadow: '0 0 35px #b026ff', transform: 'translateY(-5px)' },
+                        },
+                        morph: {
+                            '0%, 100%': { borderRadius: '60% 40% 30% 70% / 60% 30% 70% 40%' },
+                            '50%': { borderRadius: '30% 60% 70% 40% / 50% 60% 30% 60%' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-15px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #050510;
+            color: #fff;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        .glass-card {
+            background: rgba(20, 20, 35, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #050510;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #b026ff;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00f3ff;
+        }
+
+        .typewriter-text::after {
+            content: '|';
+            animation: blink 0.7s infinite;
+        }
+
+        @keyframes blink {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0;
+            }
+        }
+
+        .terminal-text::after {
+            content: '█';
+            animation: blink 1s step-end infinite;
+            margin-right: 4px;
+        }
+
+        .glow-text {
+            text-shadow: 0 0 10px rgba(0, 243, 255, 0.6), 0 0 20px rgba(0, 243, 255, 0.3);
+        }
+
+        /* Sound Waves Animation */
+        .wave-bar {
+            width: 3px;
+            background-color: white;
+            border-radius: 2px;
+            animation: soundWave 1s infinite alternate ease-in-out;
+            transform-origin: bottom;
+        }
+
+        @keyframes soundWave {
+            0% {
+                transform: scaleY(0.3);
+            }
+
+            100% {
+                transform: scaleY(1);
+            }
+        }
+    </style>
+</head>
+
+<body class="selection:bg-neon-purple selection:text-white antialiased relative">
+
+    <!-- Canvas for Particle Data Background -->
+    <canvas id="canvas" class="fixed top-0 left-0 w-full h-full z-0 pointer-events-none opacity-60"></canvas>
+
+    <div class="relative z-10">
+
+        <!-- Scene 1: Hero Landing -->
+        <section id="hero" class="min-h-screen flex flex-col items-center justify-center relative px-4 text-center">
+
+            <div
+                class="absolute w-[40rem] h-[40rem] bg-neon-purple/20 rounded-full blur-[100px] z-0 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none">
+            </div>
+
+            <div class="z-10 animate__animated animate__fadeInDown animate__slow">
+                <div
+                    class="inline-block p-1 px-4 rounded-full border border-white/10 bg-white/5 backdrop-blur-md mb-6 animate-float">
+                    <span class="text-neon-blue font-mono text-sm tracking-wider">SYSTEM.INITIALIZED</span>
+                </div>
+
+                <h1
+                    class="text-5xl md:text-8xl font-black mb-8 tracking-tight bg-clip-text text-transparent bg-gradient-to-br from-white via-blue-200 to-neon-purple drop-shadow-lg">
+                    مصطفى جبار
+                </h1>
+
+                <div class="h-20 flex items-center justify-center">
+                    <h2 class="text-2xl md:text-4xl font-semibold text-gray-200">
+                        <span id="typewriter" class="typewriter-text glow-text text-neon-blue"></span>
+                    </h2>
+                </div>
+            </div>
+
+            <div
+                class="absolute bottom-12 flex flex-col items-center animate__animated animate__fadeInUp animate__delay-2s z-10 w-full">
+                <a href="#identity" class="flex flex-col items-center group cursor-pointer text-decoration-none">
+                    <p
+                        class="mb-4 text-gray-400 font-mono text-sm tracking-[0.2em] uppercase group-hover:text-white transition-colors">
+                        مزامنة الاتصال</p>
+                    <div
+                        class="w-14 h-14 rounded-full glass-card flex items-center justify-center border border-neon-blue/50 animate-pulseNeon">
+                        <i class="fas fa-arrow-down text-neon-blue text-lg"></i>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- Scene 2: Identity Card -->
+        <section id="identity" class="min-h-screen flex items-center justify-center px-4 py-20 relative">
+            <div
+                class="glass-card rounded-3xl p-8 md:p-14 max-w-4xl w-full mx-auto relative overflow-hidden group hover:border-neon-purple/50 transition-all duration-700 reveal-element opacity-0 translate-y-20">
+
+                <!-- Decorative Gradients -->
+                <div
+                    class="absolute -top-32 -right-32 w-64 h-64 bg-neon-purple rounded-full mix-blend-screen filter blur-[80px] opacity-30 group-hover:opacity-60 transition-opacity duration-1000">
+                </div>
+                <div
+                    class="absolute -bottom-32 -left-32 w-64 h-64 bg-neon-blue rounded-full mix-blend-screen filter blur-[80px] opacity-30 group-hover:opacity-60 transition-opacity duration-1000">
+                </div>
+
+                <div
+                    class="relative z-10 flex flex-col lg:flex-row gap-12 items-center lg:items-start text-center lg:text-right">
+
+                    <div
+                        class="w-48 h-48 rounded-full border-2 border-white/20 p-2 flex-shrink-0 relative group-hover:border-neon-blue/50 transition-colors duration-500">
+                        <div class="absolute inset-0 rounded-full border-2 border-neon-purple/50 animate-spin-slow"
+                            style="animation: spin 10s linear infinite;"></div>
+                        <div
+                            class="w-full h-full rounded-full bg-gradient-to-tr from-[#0f0c29] via-[#302b63] to-[#24243e] animate-morph flex items-center justify-center overflow-hidden shadow-[0_0_30px_rgba(0,243,255,0.2)]">
+                            <i class="fas fa-fingerprint text-6xl text-neon-blue opacity-80"></i>
+                        </div>
+                    </div>
+
+                    <div class="flex-1 w-full">
+                        <div
+                            class="mb-4 inline-block bg-white/5 px-3 py-1 rounded text-sm font-mono text-gray-400 border border-white/10">
+                            > IDENTITY_PROTOCOLS</div>
+                        <h2 class="text-4xl md:text-5xl font-black mb-8 text-white tracking-wide">البيانات الحيوية</h2>
+
+                        <ul class="space-y-6 w-full">
+                            <li
+                                class="flex flex-col sm:flex-row items-center sm:items-start gap-4 p-4 rounded-xl bg-white/5 border border-white/5 hover:bg-white/10 transition-colors">
+                                <span
+                                    class="flex items-center justify-center min-w-12 h-12 rounded-lg bg-neon-blue/20 text-neon-blue shadow-[0_0_15px_rgba(0,243,255,0.2)]">
+                                    <i class="fas fa-clock text-xl"></i>
+                                </span>
+                                <div class="text-center sm:text-right">
+                                    <span class="block font-bold text-white text-xl mb-1">العمر</span>
+                                    <span class="text-lg text-gray-300">20 عاماً من الطموح الرقمي</span>
+                                </div>
+                            </li>
+                            <li
+                                class="flex flex-col sm:flex-row items-center sm:items-start gap-4 p-4 rounded-xl bg-white/5 border border-white/5 hover:bg-white/10 transition-colors">
+                                <span
+                                    class="flex items-center justify-center min-w-12 h-12 rounded-lg bg-neon-purple/20 text-neon-purple shadow-[0_0_15px_rgba(176,38,255,0.2)]">
+                                    <i class="fas fa-sitemap text-xl"></i>
+                                </span>
+                                <div class="text-center sm:text-right">
+                                    <span class="block font-bold text-white text-xl mb-1">التخصص</span>
+                                    <span class="text-lg text-gray-300">تطوير بنية الويب العصرية (Front-End & UX)</span>
+                                </div>
+                            </li>
+                            <li
+                                class="flex flex-col sm:flex-row items-center sm:items-start gap-4 p-4 rounded-xl bg-white/5 border border-white/5 hover:bg-white/10 transition-colors">
+                                <span
+                                    class="flex items-center justify-center min-w-12 h-12 rounded-lg bg-gray-100 text-gray-900 shadow-[0_0_15px_rgba(255,255,255,0.2)]">
+                                    <i class="fas fa-brain text-xl"></i>
+                                </span>
+                                <div class="text-center sm:text-right">
+                                    <span class="block font-bold text-white text-xl mb-1">الفلسفة</span>
+                                    <span class="text-lg text-gray-300">الذكاء الاصطناعي للجميع</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Scene 3: Project Lab -->
+        <section id="projects" class="min-h-screen py-24 px-4 relative flex flex-col justify-center">
+
+            <div class="text-center mb-16 reveal-element opacity-0 translate-y-10">
+                <div class="inline-block text-neon-purple font-mono text-sm tracking-[0.3em] mb-2 uppercase">Core
+                    Databanks</div>
+                <h2
+                    class="text-4xl md:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-neon-blue via-white to-neon-purple">
+                    مختبر المشاريع
+                </h2>
+            </div>
+
+            <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 w-full relative z-10">
+
+                <!-- Project 1 -->
+                <div
+                    class="glass-card rounded-3xl p-8 md:p-10 relative overflow-hidden group hover:-translate-y-3 transition-all duration-500 cursor-pointer reveal-element opacity-0 translate-y-20 border-l-4 border-l-neon-blue">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-br from-neon-blue/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                    </div>
+                    <div
+                        class="absolute -right-20 -top-20 w-40 h-40 bg-neon-blue/20 blur-[50px] rounded-full group-hover:bg-neon-blue/40 transition-colors">
+                    </div>
+
+                    <div class="flex flex-col relative z-10">
+                        <div class="flex items-center justify-between mb-8">
+                            <h3 class="text-3xl font-bold text-white">أوكسجين التمريض</h3>
+                            <span
+                                class="text-xs font-mono text-neon-blue bg-neon-blue/10 px-3 py-1 rounded border border-neon-blue/30">V1
+                                & V2</span>
+                        </div>
+
+                        <div
+                            class="w-full h-48 rounded-2xl bg-black/40 flex items-center justify-center mb-8 border border-white/5 relative overflow-hidden">
+                            <!-- Animated Pulse Background inside Card -->
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <div class="w-24 h-24 bg-neon-blue/20 rounded-full animate-ping opacity-75"></div>
+                            </div>
+                            <div
+                                class="w-20 h-20 rounded-full bg-blue-900/80 flex items-center justify-center shadow-[0_0_30px_#00f3ff] z-10 animate-pulse">
+                                <i class="fas fa-heartbeat text-neon-blue text-4xl"></i>
+                            </div>
+                        </div>
+
+                        <p class="text-gray-300 text-xl font-medium mb-6">"حيث يلتقي الكود بالإنقاذ"</p>
+
+                        <div class="flex flex-wrap gap-3 mt-auto">
+                            <span
+                                class="px-4 py-1.5 rounded-full bg-white/5 text-sm font-mono text-gray-300 border border-white/10 hover:border-neon-blue transition-colors">Progressive
+                                Web App</span>
+                            <span
+                                class="px-4 py-1.5 rounded-full bg-white/5 text-sm font-mono text-gray-300 border border-white/10 hover:border-neon-blue transition-colors">Supabase</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div
+                    class="glass-card rounded-3xl p-8 md:p-10 relative overflow-hidden group hover:-translate-y-3 transition-all duration-500 cursor-pointer reveal-element opacity-0 translate-y-20 border-r-4 border-r-neon-purple shadow-[0_0_15px_rgba(176,38,255,0.05)] hover:shadow-[0_0_30px_rgba(176,38,255,0.2)]">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-bl from-neon-purple/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                    </div>
+                    <div
+                        class="absolute -left-20 -bottom-20 w-40 h-40 bg-neon-purple/20 blur-[50px] rounded-full group-hover:bg-neon-purple/40 transition-colors">
+                    </div>
+
+                    <div class="flex flex-col relative z-10 h-full">
+                        <div class="flex items-center justify-between mb-8">
+                            <span
+                                class="text-xs font-mono text-neon-purple bg-neon-purple/10 px-3 py-1 rounded border border-neon-purple/30">EXPERIMENTAL</span>
+                            <h3 class="text-3xl font-bold text-white text-left" dir="ltr">النموذج متعدد الشخصيات</h3>
+                        </div>
+
+                        <div
+                            class="w-full h-48 rounded-2xl bg-black/40 flex items-center justify-center mb-8 border border-white/5">
+                            <div
+                                class="w-20 h-20 bg-purple-900/80 flex items-center justify-center border border-neon-purple animate-morph shadow-[0_0_20px_#b026ff]">
+                                <i class="fas fa-brain text-neon-purple text-4xl"></i>
+                            </div>
+                        </div>
+
+                        <p class="text-gray-300 text-xl font-medium mb-6">"نموذج واحد.. بعقول لا نهائية"</p>
+
+                        <div class="flex flex-wrap gap-3 mt-auto">
+                            <span
+                                class="px-4 py-1.5 rounded-full bg-white/5 text-sm font-mono text-gray-300 border border-white/10 hover:border-neon-purple transition-colors">Artificial
+                                Intelligence</span>
+                            <span
+                                class="px-4 py-1.5 rounded-full bg-white/5 text-sm font-mono text-gray-300 border border-white/10 hover:border-neon-purple transition-colors">LLMs</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Scene 4: The Sync Station -->
+        <section id="contact" class="min-h-screen py-24 px-4 flex flex-col items-center justify-center relative">
+
+            <div
+                class="absolute w-full h-[50rem] bg-gradient-to-t from-neon-blue/10 to-transparent bottom-0 left-0 pointer-events-none z-0">
+            </div>
+
+            <div
+                class="w-full max-w-4xl bg-[#030308] rounded-xl border border-white/10 shadow-2xl overflow-hidden font-mono reveal-element opacity-0 translate-y-20 relative z-10">
+                <!-- Terminal Header -->
+                <div class="bg-[#0a0a14] px-4 py-3 flex items-center border-b border-white/10 relative">
+                    <div class="flex gap-2 absolute left-4">
+                        <div class="w-3 h-3 rounded-full bg-red-500/80 shadow-[0_0_5px_rgba(239,68,68,0.5)]"></div>
+                        <div class="w-3 h-3 rounded-full bg-yellow-500/80 shadow-[0_0_5px_rgba(234,179,8,0.5)]"></div>
+                        <div class="w-3 h-3 rounded-full bg-green-500/80 shadow-[0_0_5px_rgba(34,197,94,0.5)]"></div>
+                    </div>
+                    <div class="mx-auto text-gray-400 text-xs md:text-sm tracking-widest uppercase">root@sync-station ~
+                    </div>
+                </div>
+
+                <!-- Terminal Body -->
+                <div class="p-6 md:p-10 text-green-400 min-h-[350px] flex flex-col justify-center gap-6 text-left text-sm md:text-base relative"
+                    dir="ltr">
+
+                    <div class="absolute top-0 right-0 p-4 opacity-10 pointer-events-none">
+                        <i class="fas fa-terminal text-9xl text-white"></i>
+                    </div>
+
+                    <div class="relative z-10">
+                        <span class="text-neon-purple font-bold">root@mustafa:~#</span> <span
+                            class="text-white border-r-2 border-transparent terminal-text">./initialize_connection.sh</span>
+                    </div>
+                    <div class="text-gray-400 font-mono space-y-2 relative z-10">
+                        <p class="animate__animated animate__fadeIn animate__delay-1s">> Establishing secure encrypted
+                            connection...</p>
+                        <p class="animate__animated animate__fadeIn animate__delay-2s">> Handshake successful.</p>
+                        <p class="animate__animated animate__fadeIn animate__delay-3s text-neon-blue">> Select execution
+                            protocol:</p>
+                    </div>
+
+                    <div
+                        class="flex flex-col sm:flex-row gap-6 mt-6 relative z-10 animate__animated animate__fadeIn animate__delay-3s">
+                        <!-- Telegram Button -->
+                        <a href="https://t.me/yourusername" target="_blank"
+                            class="group flex items-center relative overflow-hidden bg-white/5 border border-white/10 px-8 py-5 transition-all hover:-translate-y-1 hover:shadow-[0_10px_20px_-10px_rgba(0,243,255,0.5)] hover:border-neon-blue rounded-lg w-full sm:w-auto">
+                            <span class="mr-4 text-neon-blue text-2xl group-hover:scale-110 transition-transform"><i
+                                    class="fab fa-telegram-plane"></i></span>
+                            <span class="text-white tracking-widest font-bold uppercase text-sm">Execute:
+                                Telegram</span>
+                            <div
+                                class="absolute inset-0 w-1 bg-neon-blue transition-all group-hover:w-full opacity-0 group-hover:opacity-20">
+                            </div>
+                        </a>
+
+                        <!-- Instagram Button -->
+                        <a href="https://instagram.com/yourusername" target="_blank"
+                            class="group flex items-center relative overflow-hidden bg-white/5 border border-white/10 px-8 py-5 transition-all hover:-translate-y-1 hover:shadow-[0_10px_20px_-10px_rgba(176,38,255,0.5)] hover:border-neon-purple rounded-lg w-full sm:w-auto">
+                            <span class="mr-4 text-neon-purple text-2xl group-hover:scale-110 transition-transform"><i
+                                    class="fab fa-instagram"></i></span>
+                            <span class="text-white tracking-widest font-bold uppercase text-sm">Execute:
+                                Instagram</span>
+                            <div
+                                class="absolute inset-0 w-1 bg-neon-purple transition-all group-hover:w-full opacity-0 group-hover:opacity-20">
+                            </div>
+                        </a>
+                    </div>
+
+                    <div
+                        class="mt-12 text-sm md:text-md text-yellow-300 relative z-10 p-4 bg-yellow-900/20 border border-yellow-500/30 rounded inline-block self-start">
+                        <span class="text-neon-purple mb-2 block sm:inline font-mono">SYSTEM_MESSAGE:</span>
+                        <span
+                            class="text-white ml-0 sm:ml-2 block sm:inline mt-2 sm:mt-0 font-cairo text-center sm:text-left text-lg md:text-xl font-bold tracking-wide">
+                            "المستقبل لا يُنتظر.. المستقبل يُبنى برؤية 2026"
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+    </div>
+
+    <!-- Audio Control Panel -->
+    <div class="fixed bottom-6 left-6 z-50 group flex items-center gap-3">
+        <button id="musicToggle"
+            class="w-14 h-14 rounded-full glass-card flex items-center justify-center border border-white/20 hover:border-neon-purple transition-all overflow-hidden relative shadow-[0_0_15px_rgba(0,0,0,0.5)] text-neon-purple hover:text-white hover:shadow-[0_0_20px_rgba(176,38,255,0.4)] cursor-pointer">
+            <div
+                class="absolute inset-0 bg-neon-purple/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+            </div>
+
+            <!-- Default Icon -->
+            <i class="fas fa-play relative z-10 text-lg transition-opacity duration-300" id="musicIconPlay"></i>
+
+            <!-- Playing Icon (Sound Waves) -->
+            <div id="musicIconWaves"
+                class="absolute inset-0 flex items-end justify-center gap-[4px] opacity-0 pb-5 pointer-events-none transition-opacity duration-300">
+                <div class="wave-bar h-4" style="animation-duration: 0.6s;"></div>
+                <div class="wave-bar h-7" style="animation-duration: 0.8s;"></div>
+                <div class="wave-bar h-10" style="animation-duration: 0.4s;"></div>
+                <div class="wave-bar h-7" style="animation-duration: 0.9s;"></div>
+                <div class="wave-bar h-4" style="animation-duration: 0.5s;"></div>
+            </div>
+        </button>
+        <div
+            class="opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none transform translate-x-2 group-hover:translate-x-0 duration-300">
+            <div
+                class="bg-black/80 backdrop-blur text-sm font-cairo text-gray-300 px-4 py-2 rounded-xl border border-white/10 whitespace-nowrap">
+                <span id="musicStatus" class="text-neon-purple font-bold">الموسيقى: متوقفة</span>
+                <br>
+                <span id="musicTrackName" class="text-[10px] text-gray-400 font-mono">تأكد من وجود ملف
+                    bg_music.mp3</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Background Music -->
+    <audio id="bgMusic" src="bg_music.mp3" loop preload="auto">
+    </audio>
+
+    <!-- JS Scripts -->
+    <script src="script.js"></script>
+</body>
+
+</html>
